@@ -27,6 +27,31 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
+function configure_zram() {
+	MemTotalStr=$(cat /proc/meminfo | grep MemTotal)
+	MemTotal=${MemTotalStr:16:8}
+
+# Set ZRAM size based on RAM variant
+if [ $MemTotal -le 4194304 ]; then
+    # 4GB RAM variant -> ~3.2GB ZRAM
+	    ZRAM_SIZE=3435973836
+elif [ $MemTotal -le 6291456 ]; then
+    # 6GB RAM variant -> 4GB ZRAM
+	    ZRAM_SIZE=4294967296
+else
+    # 8GB RAM variant -> 4GB ZRAM
+	    ZRAM_SIZE=4294967296
+fi
+
+# Configure ZRAM
+swapoff /dev/block/zram0
+echo 1 > /sys/block/zram0/reset
+echo $ZRAM_SIZE > /sys/block/zram0/disksize
+mkswap /dev/block/zram0
+swapon /dev/block/zram0
+
+}
+
 function configure_read_ahead_kb_values() {
     MemTotalStr=`cat /proc/meminfo | grep MemTotal`
     MemTotal=${MemTotalStr:16:8}
@@ -96,6 +121,8 @@ echo 120 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
 echo "0:1900800 1:0 2:0 3:0 4:2400000 5:0 6:0 7:0" > /sys/devices/system/cpu/cpu_boost/powerkey_input_boost_freq
 echo 400 > /sys/devices/system/cpu/cpu_boost/powerkey_input_boost_ms
 
+configure_zram
+configure_read_ahead_kb_values
 # sched_load_boost as -6 is equivalent to target load as 85. It is per cpu tunable.
 echo -6 >  /sys/devices/system/cpu/cpu0/sched_load_boost
 echo -6 >  /sys/devices/system/cpu/cpu1/sched_load_boost
