@@ -424,10 +424,3 @@ service vendor.qti.hardware.display.composer /vendor/bin/hw/vendor.qti.hardware.
     onrestart restart surfaceflinger
     socket pps stream 0660 system system
     task_profiles ProcessCapacityHigh HighPerformance
-
-service surfaceflinger /system/bin/surfaceflinger
-    class main
-    user system
-    group graphics drmrpc
-    capabilities SYS_NICE
-    writepid /dev/cpuset/system-background/tasks
