@@ -42,12 +42,12 @@ ro.lmk.swap_util_max=90
 ro.lmk.upgrade_pressure=60
 ro.lmk.downgrade_pressure=40
 ro.lmk.medium=800
-ro.lmk.thrashing_limit=600
+ro.lmk.thrashing_limit=350
 ro.lmk.thrashing_limit_decay=1
 ro.lmk.thrashing_limit_critical=30
-ro.lmk.psi_complete_stall_ms=700
-ro.lmk.psi_partial_stall_ms=300
-ro.lmk.swap_free_low_percentage=5
+ro.lmk.psi_complete_stall_ms=500
+ro.lmk.psi_partial_stall_ms=200
+ro.lmk.swap_free_low_percentage=8
 ro.lmk.filecache_min_kb=150000
 
 # Display
