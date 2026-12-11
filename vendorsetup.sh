@@ -14,6 +14,6 @@ rm -rf hardware/lineage/compat/Android.bp
 
 # Clone kernel/vendortree/xiaomi-hardware
 echo -e "${color}Setup kernel,vendor,xiaomi-hardware tree ${end}"
-git clone --depth=1 https://github.com/muralivijay/kernel_xiaomi_sm6225.git -b main kernel/xiaomi/spes
-git clone --depth=1 https://github.com/muralivijay/android_vendor_xiaomi_spes.git -b 13.0 vendor/xiaomi/spes
+git clone --depth=1 https://github.com/kuroyam1/kernel_xiaomi_spes.git -b main kernel/xiaomi/spes
+git clone --depth=1 https://github.com/kuroyam1/vendor_xiaomi_spes.git -b 13.0 vendor/xiaomi/spes
 git clone --depth=1 https://github.com/LineageOS/android_hardware_xiaomi.git -b lineage-20 hardware/xiaomi
