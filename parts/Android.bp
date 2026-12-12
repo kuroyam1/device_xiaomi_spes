@@ -5,7 +5,7 @@
 //
 
 android_app {
-    name: "XiaomiParts",
+    name: "SpesParts",
 
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],

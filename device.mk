@@ -282,7 +282,7 @@ PRODUCT_COPY_FILES += \
 
 # Xiaomiparts
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-org.lineageos.settings.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-org.lineageos.settings.xml
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.xiaomi.spes.parts.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.xiaomi.spes.parts.xml
 
 # IPACM
 PRODUCT_PACKAGES += \
@@ -534,6 +534,6 @@ PRODUCT_BOOT_JARS += \
     WfdCommon
 endif
 
-# XiaomiParts
+# SpesParts
 PRODUCT_PACKAGES += \
-    XiaomiParts
+    SpesParts
