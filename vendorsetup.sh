@@ -12,9 +12,10 @@ rm -rf hardware/google/pixel/kernel_headers/Android.bp
 # Remove hardware/lineage/compat to avoid conflicts
 rm -rf hardware/lineage/compat/Android.bp
 
-# Clone kernel/vendortree/xiaomi-hardware
+# Clone kernel/vendortree/xiaomi-hardware (idempotent: co san thi khong clone lai,
+# de chay lai build.sh khong loi "already exists and is not an empty directory")
 echo -e "${color}Setup kernel,vendor,xiaomi-hardware tree ${end}"
-git clone --depth=1 https://github.com/kuroyam1/kernel_xiaomi_spes.git -b main kernel/xiaomi/spes
-git clone --depth=1 https://github.com/kuroyam1/vendor_xiaomi_spes.git -b 13.0 vendor/xiaomi/spes
-git clone --depth=1 https://github.com/LineageOS/android_hardware_xiaomi.git -b lineage-20 hardware/xiaomi
-git clone --depth=1 https://gitlab.com/arrowos-project/android_vendor_gapps.git -b arrow-13.1 vendor/gapps
+[ -d kernel/xiaomi/spes ] || git clone --depth=1 https://github.com/kuroyam1/kernel_xiaomi_spes.git -b main kernel/xiaomi/spes
+[ -d vendor/xiaomi/spes ] || git clone --depth=1 https://github.com/kuroyam1/vendor_xiaomi_spes.git -b 13.0 vendor/xiaomi/spes
+[ -d hardware/xiaomi ] || git clone --depth=1 https://github.com/LineageOS/android_hardware_xiaomi.git -b lineage-20 hardware/xiaomi
+[ -d vendor/gapps ] || git clone --depth=1 https://gitlab.com/arrowos-project/android_vendor_gapps.git -b arrow-13.1 vendor/gapps
