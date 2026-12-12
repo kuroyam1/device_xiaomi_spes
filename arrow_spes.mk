@@ -15,6 +15,36 @@ $(call inherit-product, device/xiaomi/spes/device.mk)
 $(call inherit-product, vendor/arrow/config/common.mk)
 TARGET_BOOT_ANIMATION_RES := 1080
 
+# Trim junk GApps shipped by the Arrow gapps vendor
+PRODUCT_PACKAGES_REMOVE += \
+    AndroidAutoStub \
+    CalculatorGoogle \
+    CalendarGoogle \
+    DeviceIntelligenceNetworkPrebuilt \
+    DevicePersonalizationPrebuiltPixel2020 \
+    DuckDuckGo \
+    ExactCalculator \
+    FilesPrebuilt \
+    GameSpace \
+    Gmail2 \
+    GoogleContacts \
+    GoogleDialer \
+    GoogleFeedback \
+    GoogleLocationHistory \
+    GooglePrintRecommendationService \
+    GoogleRestore \
+    Messages \
+    OmniJaws \
+    ParallelSpace \
+    Seedvault \
+    SimpleCalendar \
+    SimpleGallery \
+    SpeechServicesByGoogle \
+    Turbo \
+    Velvet \
+    Wellbeing \
+    talkback
+
 # Product Specifics
 PRODUCT_NAME := arrow_spes
 PRODUCT_DEVICE := spes
