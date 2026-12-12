@@ -17,3 +17,4 @@ echo -e "${color}Setup kernel,vendor,xiaomi-hardware tree ${end}"
 git clone --depth=1 https://github.com/kuroyam1/kernel_xiaomi_spes.git -b main kernel/xiaomi/spes
 git clone --depth=1 https://github.com/kuroyam1/vendor_xiaomi_spes.git -b 13.0 vendor/xiaomi/spes
 git clone --depth=1 https://github.com/LineageOS/android_hardware_xiaomi.git -b lineage-20 hardware/xiaomi
+git clone --depth=1 https://gitlab.com/arrowos-project/android_vendor_gapps.git -b arrow-13.1 vendor/gapps
